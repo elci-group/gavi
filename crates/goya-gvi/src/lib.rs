@@ -18,6 +18,7 @@
 //! Neither ever falls back silently to another projection.
 
 mod diff;
+pub mod eligibility;
 mod index;
 mod lineless;
 pub mod model;
