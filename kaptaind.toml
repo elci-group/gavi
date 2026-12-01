@@ -29,8 +29,14 @@ minor = 0.6    # score at or above this bumps Minor
 patch = 0.1    # score at or above this bumps Patch; below it, no commit
 
 [push]
-enabled = false
-branch = "main"
+enabled = true
+branch = "diablos/phase0"
+
+[capabilities]
+network_push = true
+
+[push.safety]
+protect_branches = []
 
 [ratelimit]
 min_commit_interval = 10
