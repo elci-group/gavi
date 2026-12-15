@@ -1,33 +1,49 @@
 # Gavi
 
-Gavi is the extracted home of Goya's Graphics Variation Infrastructure. This
-repository currently carries the legacy `goya-gvi` implementation and retains
-the `GY-GVI/0` contract, `.gvi` extension, and compiler identity for compatibility.
+Gavi is the standalone home of Goya's Graphics Variation Infrastructure (GVI).
+The compiler builds a Graphical Vector Inventory: a finite set of precomputed
+projections for the reachable states of one parent graphic. An inventory belongs
+to that parent; it is not an arbitrary image or photo codec.
 
-## Migration status
+**Status: source extraction, not a format release.** The Gavi name identifies
+the project. The existing implementation remains `goya-gvi`, with the
+`GY-GVI/0` contract, `.gvi` extension and legacy compiler identity unchanged.
+There is no `GAVI/1` format or domain-neutral API in this branch.
 
-This is an auditable source extraction, not a Gavi release. The legacy crate
-still uses Goya graphics types. The graphics container, graphics IR, and GVA
-crates are included as source dependencies to make the workspace self-contained
-while their boundaries are assessed. No GAVI/1 format or domain-neutral API is
-claimed here.
+## Start here
 
-The extraction retains path-filtered history from `elci-group/goya`. Its source
-baseline was commit `737dbe7b4eac172a1b5a01a5a7afce1a6a646ef6` in the original
-checkout; the filtered history HEAD reflects the source state at
-`2b9ebf8ef6f90525fc10a1fbf7521eedee288822`.
+From the repository root, run the legacy crate's tests:
 
-Legacy baseline in Goya: `cargo test -p goya-gvi` passed 41 unit tests on
-2026-11-30. The tracked fixture `fixtures/graphics/gvi/status_icon.gvi` has
-SHA-256 `a58a3aa4a0920a010ec6f10dcdcd21a5a390f2921784e6be0c529487cb02d077`.
+```sh
+cargo test -p goya-gvi
+```
 
-## Current crates
+- [Legacy crate](crates/goya-gvi) — compiler, inventory and graphics integration.
+- [GVI contract in Goya](https://github.com/elci-group/goya/blob/014a65ebbf3a99fb438141a2ee123cb99b5b6042/docs/graphics/gvi.md) — parent binding and the original format.
+- [Status icon fixture](fixtures/graphics/gvi/status_icon.gvi) — a tracked binary example.
 
-- `goya-gvi`: legacy compiler, inventory, and graphics integration.
-- `goya-gva`, `goya-graphics-ir`, `goya-graphics-container`: temporary source
-  dependencies copied from Goya; their independent provenance is not yet extracted.
+The workspace includes `goya-gva`, `goya-graphics-ir` and
+`goya-graphics-container` as temporary source dependencies. They still use Goya
+graphics types, and their independent provenance has not yet been extracted.
 
-The next migration stage is to characterize these dependency interfaces, add
-independent conformance and benchmark evidence, and then separate neutral core
-contracts from Goya-specific graphics behavior. Do not rename the legacy
-compiler identity or modify the `.gvi` binary contract during that work.
+## Provenance and compatibility
+
+This repository retains path-filtered history from
+[elci-group/goya](https://github.com/elci-group/goya). The original source
+baseline was `737dbe7b4eac172a1b5a01a5a7afce1a6a646ef6`; the filtered
+history HEAD at extraction was `2b9ebf8ef6f90525fc10a1fbf7521eedee288822`.
+
+The historical Goya baseline passed 41 `goya-gvi` unit tests on 30 November 2026.
+It is not a fresh result for this workspace. The tracked fixture's recorded
+SHA-256 is:
+
+```text
+a58a3aa4a0920a010ec6f10dcdcd21a5a390f2921784e6be0c529487cb02d077
+```
+
+Next, document the dependency interfaces and add independent conformance and
+benchmark evidence before separating the neutral core from Goya-specific
+graphics behaviour. Preserve the compiler identity and binary contract during
+that work.
+
+The [workspace manifest](Cargo.toml) declares MIT or Apache 2.0.
